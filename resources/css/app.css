@@ -7,3 +7,35 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@layer base {
+    body { @apply bg-gray-100 text-gray-800 font-sans; }
+    h1 { @apply text-2xl font-bold mb-4; }
+    h3 { @apply font-semibold; }
+    hr { @apply hidden; }
+    a { @apply text-indigo-600 hover:underline; }
+    label { @apply block text-sm font-medium mb-1; }
+    label:has(input[type=checkbox]) { @apply flex items-center gap-2; }
+    input[type=text], input[type=email], input[type=password], input[type=number],
+    textarea, select {
+        @apply block w-full max-w-md rounded-md border border-gray-300 bg-white px-3 py-2 text-sm
+               focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500;
+    }
+    form br { @apply hidden; }
+    form > div { @apply mb-4; }
+    table { @apply w-full bg-white rounded-lg shadow-sm overflow-hidden mt-4 text-sm; }
+    th { @apply bg-gray-50 text-left px-4 py-2 font-semibold border-b border-gray-200; }
+    td { @apply px-4 py-2 border-b border-gray-100; }
+    button[type=submit] {
+        @apply cursor-pointer rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700;
+    }
+}
+
+@layer components {
+    .btn { @apply inline-block rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 hover:no-underline; }
+    .btn-danger { @apply !bg-red-600 hover:!bg-red-700 !px-3 !py-1; }
+    .btn-link { @apply inline-block mt-4 text-sm; }
+    .alert-success { @apply mb-4 rounded-md border border-green-200 bg-green-50 px-4 py-2 text-green-800; }
+    .alert-error { @apply mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-2 text-red-800; }
+    .card { @apply bg-white rounded-lg shadow-sm p-6 max-w-2xl; }
+}

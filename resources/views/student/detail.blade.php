@@ -3,6 +3,7 @@
 @section('title', 'Student Details')
 
 @section('content')
+    <div class="card">
     <h1>Student Details</h1>
 
     <p><strong>ID:</strong> {{ $student->id }}</p>
@@ -19,7 +20,9 @@
         {{ $student->age ?? 'Not available' }}
     </p>
 
-    <a href="{{ route('students.edit', $student) }}">Edit Student</a>
-    <br>
-    <a href="{{ route('students.index') }}">Back to Students</a>
+    <div class="mt-4">
+    <a class="btn" href="{{ route('students.edit', $student) }}">Edit Student</a>
+    </div>
+    <a class="btn-link" href="{{ route('students.index') }}">Back to Students</a>
+</div>
 @endsection
