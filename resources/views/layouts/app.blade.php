@@ -7,16 +7,15 @@
     <title>@yield('title', 'Training Institute')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen bg-gray-50 text-gray-800 flex flex-col">
     <x-navbar />
 
-    <main class="mx-auto max-w-5xl px-4 py-8">
-        @if(session('success'))
-            <div class="alert-success">{{ session('success') }}</div>
-        @endif
-
+    <main class="flex-1 w-full mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+        <x-alert />
         @yield('content')
     </main>
+
+    <x-footer />
     @stack('scripts')
 </body>
 </html>
